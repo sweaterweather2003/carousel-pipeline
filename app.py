@@ -53,7 +53,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.title("Headless Deployment Engine")
-st.markdown("**AUTOMATED PIPELINE: TANTTU & WILRICH MYER**")
+st.markdown("**Post Scheduling(2 or more images)**")
 
 tab1, tab2 = st.tabs(["Schedule Campaign", "Deployment Timeline"])
 
