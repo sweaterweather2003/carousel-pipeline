@@ -1,6 +1,6 @@
 import streamlit as st
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 from dotenv import load_dotenv
 import uuid
@@ -67,7 +67,22 @@ with tab1:
     with col1:
         schedule_date = st.date_input("Deployment Date")
     with col2:
-        schedule_time = st.time_input("Deployment Time")
+        time_slots = []
+        start_time = datetime.strptime("00:00", "%H:%M")
+        end_time = datetime.strptime("23:59", "%H:%M")
+        delta = timedelta(minutes=5)
+
+        current_time = start_time
+        while current_time <= end_time:
+            time_slots.append(current_time.strftime("%H:%M"))
+            current_time += delta
+
+        selected_time_str = st.selectbox(
+            "Deployment Time (5-min intervals)",
+            options=time_slots,
+            index=0
+        )
+        schedule_time = datetime.strptime(selected_time_str, "%H:%M").time()
         
     if st.button("Schedule Deployment"):
         if not uploaded_files:
