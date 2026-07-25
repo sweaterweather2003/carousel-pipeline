@@ -3,7 +3,7 @@ import time
 import requests
 
 IG_USER_ID = os.getenv("IG_USER_ID")
-ACCESS_TOKEN = os.getenv("ACCESS_TOKEN")
+ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 API_VERSION = "v25.0"
 BASE_URL = f"https://graph.facebook.com/{API_VERSION}/{IG_USER_ID}"
 
