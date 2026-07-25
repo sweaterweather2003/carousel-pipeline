@@ -1,11 +1,9 @@
-import os
 import time
 import requests
+import config
 
-IG_USER_ID = os.getenv("IG_USER_ID")
-ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 API_VERSION = "v25.0"
-BASE_URL = f"https://graph.facebook.com/{API_VERSION}/{IG_USER_ID}"
+BASE_URL = f"https://graph.facebook.com/{API_VERSION}/{config.IG_USER_ID}"
 
 def wait_for_container(container_id, timeout=60):
     """Polls the Instagram container until its status is FINISHED or encounters an error."""
@@ -13,7 +11,7 @@ def wait_for_container(container_id, timeout=60):
     while time.time() - start_time < timeout:
         res = requests.get(
             f"https://graph.facebook.com/{API_VERSION}/{container_id}",
-            params={"fields": "status_code", "access_token": ACCESS_TOKEN}
+            params={"fields": "status_code", "access_token": config.IG_ACCESS_TOKEN}
         ).json()
         
         status = res.get("status_code")
@@ -36,7 +34,7 @@ def deploy_carousel(image_urls, caption):
         payload = {
             "image_url": url,
             "is_carousel_item": "true",
-            "access_token": ACCESS_TOKEN
+            "access_token": config.IG_ACCESS_TOKEN
         }
         res = requests.post(f"{BASE_URL}/media", data=payload).json()
         if "id" not in res:
@@ -56,7 +54,7 @@ def deploy_carousel(image_urls, caption):
         "media_type": "CAROUSEL",
         "children": ",".join(item_ids),
         "caption": caption,
-        "access_token": ACCESS_TOKEN
+        "access_token": config.IG_ACCESS_TOKEN
     }
     res2 = requests.post(f"{BASE_URL}/media", data=carousel_payload).json()
     if "id" not in res2:
@@ -72,7 +70,7 @@ def deploy_carousel(image_urls, caption):
     # Step 3: Publish the carousel container
     publish_payload = {
         "creation_id": carousel_id,
-        "access_token": ACCESS_TOKEN
+        "access_token": config.IG_ACCESS_TOKEN
     }
     res3 = requests.post(f"{BASE_URL}/media_publish", data=publish_payload).json()
     if "id" not in res3:
